@@ -17,7 +17,8 @@ Build the [README’s macOS menu bar app](../../../README.md) so users can keep 
 
 - Use a native SwiftUI menu bar app in an Xcode project, targeting macOS 13 or later.
 - Run macOS’s `/usr/bin/caffeinate` directly, without a shell, passing the selected flags from `-dims` and `-t` with a timeout in seconds when set.
-- Distribute through the Mac App Store. Verify that `/usr/bin/caffeinate` creates the intended power assertions under App Sandbox before preparing the submission. Users must not need Xcode or a local copy of the artwork.
+- Distribute a signed, notarized `.dmg` through GitHub Releases first. Users must not need Xcode or a local copy of the artwork.
+- For the later Mac App Store release, verify that `/usr/bin/caffeinate` creates the intended power assertions under App Sandbox before preparing the submission.
 
 ### Coffee palette
 
@@ -45,7 +46,8 @@ Xcode 16 or later, including the macOS SDK and `swift-format` for linting.
 2. [Implement session controls, assertion selection, optional duration, and process lifecycle.](slices/02-awake-sessions.md)
 3. [Apply the pixel theme and font, and use the supplied coffee artwork for session status.](slices/03-pixel-theme.md)
 4. [Let users choose the drink icon shown in the popover during an active session.](slices/04-drink-selection.md)
-5. Configure App Sandbox and signing, verify the release on another Mac, and submit the build and store listing through App Store Connect for Mac App Store distribution.
+5. [Add README screenshots and publish a signed, notarized disk image on GitHub Releases.](slices/05-github-release.md)
+6. [Verify the sandboxed release and submit to the Mac App Store.](slices/06-app-store-distribution.md)
 
 ## Asset credits
 
