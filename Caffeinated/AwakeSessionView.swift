@@ -4,6 +4,7 @@ import SwiftUI
 struct AwakeSessionView: View {
     @ObservedObject var session: AwakeSession
     @Binding var options: AwakeSessionOptions
+    @AppStorage("selectedDrink") private var selectedDrink: Drink = .cappuccino
     @State private var showsSettings = false
     @FocusState private var durationIsFocused: Bool
 
@@ -32,7 +33,7 @@ struct AwakeSessionView: View {
     @ViewBuilder
     private var sessionPane: some View {
         VStack(spacing: 6) {
-            Image(session.isActive ? .fullCup : .emptyCup)
+            Image(session.isActive ? selectedDrink.image : .emptyCup)
                 .interpolation(.none)
                 .frame(width: 96, height: 96)
                 .accessibilityHidden(true)
@@ -86,8 +87,43 @@ struct AwakeSessionView: View {
         }
     }
 
+    private var drinkPicker: some View {
+        VStack(spacing: 6) {
+            HStack {
+                Text("Drink").font(.body.weight(.semibold))
+                Spacer()
+                Text(selectedDrink.rawValue)
+            }
+
+            HStack(spacing: 4) {
+                ForEach(Drink.allCases, id: \.self) { drink in
+                    Button {
+                        selectedDrink = drink
+                    } label: {
+                        Image(drink.image)
+                            .resizable()
+                            .interpolation(.none)
+                            .frame(width: 32, height: 32)
+                            .padding(4)
+                            .background(drink == selectedDrink ? Color.champagne : .clear)
+                            .border(drink == selectedDrink ? Color.peru : .clear, width: 2)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .help(drink.rawValue)
+                    .accessibilityLabel(drink.rawValue)
+                    .accessibilityAddTraits(drink == selectedDrink ? .isSelected : [])
+                }
+            }
+        }
+        .padding(8)
+        .background(Color.raffia)
+    }
+
     @ViewBuilder
     private var settingsPane: some View {
+        drinkPicker
+
         Text("Choose at least one option for your next session.")
             .font(.callout)
             .multilineTextAlignment(.center)
@@ -161,6 +197,26 @@ struct AwakeSessionView: View {
                 options.saveSettings()
             }
         )
+    }
+}
+
+private enum Drink: String, CaseIterable {
+    case americano = "Americano"
+    case cappuccino = "Cappuccino"
+    case espresso = "Espresso"
+    case hotChocolate = "Hot Chocolate"
+    case latte = "Latte"
+    case mocha = "Mocha"
+
+    var image: ImageResource {
+        switch self {
+        case .americano: .americano
+        case .cappuccino: .cappuccino
+        case .espresso: .espresso
+        case .hotChocolate: .hotChocolate
+        case .latte: .latte
+        case .mocha: .mocha
+        }
     }
 }
 
