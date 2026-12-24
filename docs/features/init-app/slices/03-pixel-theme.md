@@ -1,7 +1,7 @@
 ---
 slice: 03
 title: Pixel theme and coffee icons
-status: in-review
+status: implemented
 spec: ../spec.md
 ---
 
@@ -18,12 +18,12 @@ Give the session popover and Settings a consistent pixel-art look. Show whether 
 - [x] Keep the original `cup.and.saucer` SF Symbol in the [menu bar](../../../../Caffeinated/CaffeinatedApp.swift).
 - [x] Style both [popover panes](../../../../Caffeinated/AwakeSessionView.swift) with the [spec’s coffee palette](../spec.md#coffee-palette). Use Coffee text on Champagne or Raffia, and Champagne text on Peru controls. Keep disabled controls, focus, and errors distinguishable.
 - [x] Pair the session status with a crisp, full-color cup. Keep text labels for inactive, running, stopping, and error states.
-- [ ] Show elapsed time beside Running (e.g. `Running · 00:12:34`) for both timed and unlimited sessions. Count from successful launch, hide the timer when the session ends, and reset it for each new session.
-- [ ] Build, lint, and set `status: in-review`.
-- [ ] Complete code review.
-- [ ] Verify elapsed time continues across closing the popover and opening Settings, and resets after Stop or timeout.
-- [ ] Run unit tests and check both appearances, icon clarity, text contrast, and layout with the duration field and Settings visible in their respective panes.
-- [ ] Set `status: implemented`.
+- [x] Show elapsed time beside Running (e.g. `Running · 00:12:34`) for both timed and unlimited sessions. Count from successful launch, hide the timer when the session ends, and reset it for each new session.
+- [x] Build, lint, and set `status: in-review`.
+- [x] Complete code review.
+- [x] Verify elapsed time continues across closing the popover and opening Settings, and resets after Stop or timeout. Checked in the running app with unlimited and one-minute sessions.
+- [x] Run unit tests and check both appearances, icon clarity, text contrast, and layout. All 7 tests passed; checked light and dark SwiftUI previews of both cup states, the duration field, and Settings.
+- [x] Set `status: implemented`.
 
 ## Decisions
 

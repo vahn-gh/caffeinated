@@ -126,8 +126,19 @@ struct AwakeSessionView: View {
         switch session.status {
         case .inactive:
             Text("Inactive")
-        case .running:
-            Text("Running")
+        case .running(let start):
+            TimelineView(.periodic(from: .now, by: 1)) { _ in
+                let elapsed = start.duration(to: .now)
+                let time = elapsed.formatted(
+                    .time(
+                        pattern: .hourMinuteSecond(
+                            padHourToLength: 2, roundFractionalSeconds: .down
+                        )
+                    )
+                )
+                Text("Running · \(time)")
+                    .monospacedDigit()
+            }
         case .stopping:
             Text("Stopping…")
         case .failed(let message):

@@ -5,7 +5,7 @@ import Foundation
 final class AwakeSession: ObservableObject {
     enum Status: Equatable {
         case inactive
-        case running
+        case running(since: ContinuousClock.Instant)
         case stopping
         case failed(String)
     }
@@ -33,14 +33,14 @@ final class AwakeSession: ObservableObject {
         do {
             try child.run()
             process = child
-            status = .running
+            status = .running(since: .now)
         } catch {
             status = .failed("Could not start caffeinate: \(error.localizedDescription)")
         }
     }
 
     func stop() {
-        guard let process, status == .running else { return }
+        guard let process, case .running = status else { return }
 
         status = .stopping
 

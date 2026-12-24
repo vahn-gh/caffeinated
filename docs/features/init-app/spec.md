@@ -44,7 +44,7 @@ Xcode 16 or later, including the macOS SDK and `swift-format` for linting.
 1. [Scaffold a runnable menu bar app with a basic status popover and quit control.](slices/01-menu-bar-scaffold.md)
 2. [Implement session controls, assertion selection, optional duration, and process lifecycle.](slices/02-awake-sessions.md)
 3. [Apply the pixel theme and font, and use the supplied coffee artwork for session status.](slices/03-pixel-theme.md)
-4. Let users choose the drink icon shown in the popover during an active session.
+4. [Let users choose the drink icon shown in the popover during an active session.](slices/04-drink-selection.md)
 5. Configure App Sandbox and signing, verify the release on another Mac, and submit the build and store listing through App Store Connect for Mac App Store distribution.
 
 ## Asset credits
