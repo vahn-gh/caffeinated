@@ -24,6 +24,52 @@
 			isa = PBXBuildFile;
 			fileRef = CAFF00000000000000000018 /* AwakeSessionOptionsTests.swift */;
 		};
+		CAFF00000000000000000022 /* CoffeeTheme.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = CAFF00000000000000000023 /* CoffeeTheme.swift */;
+		};
+		CAFF00000000000000000024 /* Coffee.xcassets in Resources */ = {
+			isa = PBXBuildFile;
+			fileRef = CAFF00000000000000000025 /* Coffee.xcassets */;
+		};
+		CAFF00000000000000000026 /* PixelifySans.ttf in Resources */ = {
+			isa = PBXBuildFile;
+			fileRef = CAFF00000000000000000027 /* PixelifySans.ttf */;
+		};
+		CAFF00000000000000000028 /* OFL.txt in Resources */ = {
+			isa = PBXBuildFile;
+			fileRef = CAFF00000000000000000029 /* OFL.txt */;
+		};
+		CAFF0000000000000000002C /* Info.plist */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			path = Info.plist;
+			sourceTree = "<group>";
+		};
+		CAFF00000000000000000023 /* CoffeeTheme.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = CoffeeTheme.swift;
+			sourceTree = "<group>";
+		};
+		CAFF00000000000000000025 /* Coffee.xcassets */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder.assetcatalog;
+			path = Coffee.xcassets;
+			sourceTree = "<group>";
+		};
+		CAFF00000000000000000027 /* PixelifySans.ttf */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = file.ttf;
+			path = PixelifySans/PixelifySans.ttf;
+			sourceTree = "<group>";
+		};
+		CAFF00000000000000000029 /* OFL.txt */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text;
+			path = PixelifySans/OFL.txt;
+			sourceTree = "<group>";
+		};
 		CAFF00000000000000000002 /* CaffeinatedApp.swift */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
@@ -71,6 +117,7 @@
 			children = (
 				CAFF00000000000000000005 /* Caffeinated */,
 				CAFF0000000000000000001A /* CaffeinatedTests */,
+				CAFF0000000000000000002A /* assets */,
 				CAFF00000000000000000010 /* Caffeinated.xcconfig */,
 				CAFF00000000000000000006 /* Products */,
 			);
@@ -83,6 +130,8 @@
 				CAFF00000000000000000015 /* AwakeSessionOptions.swift */,
 				CAFF00000000000000000016 /* AwakeSessionView.swift */,
 				CAFF00000000000000000002 /* CaffeinatedApp.swift */,
+				CAFF00000000000000000023 /* CoffeeTheme.swift */,
+				CAFF0000000000000000002C /* Info.plist */,
 			);
 			path = Caffeinated;
 			sourceTree = "<group>";
@@ -96,6 +145,26 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		CAFF0000000000000000002A /* assets */ = {
+			isa = PBXGroup;
+			children = (
+				CAFF00000000000000000025 /* Coffee.xcassets */,
+				CAFF00000000000000000027 /* PixelifySans.ttf */,
+				CAFF00000000000000000029 /* OFL.txt */,
+			);
+			path = assets;
+			sourceTree = "<group>";
+		};
+		CAFF0000000000000000002B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CAFF00000000000000000024 /* Coffee.xcassets in Resources */,
+				CAFF00000000000000000026 /* PixelifySans.ttf in Resources */,
+				CAFF00000000000000000028 /* OFL.txt in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		CAFF00000000000000000007 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -104,13 +173,17 @@
 				CAFF00000000000000000011 /* AwakeSession.swift in Sources */,
 				CAFF00000000000000000012 /* AwakeSessionOptions.swift in Sources */,
 				CAFF00000000000000000013 /* AwakeSessionView.swift in Sources */,
+				CAFF00000000000000000022 /* CoffeeTheme.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		CAFF00000000000000000008 /* Caffeinated */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = CAFF0000000000000000000A /* Target configurations */;
-			buildPhases = (CAFF00000000000000000007 /* Sources */);
+			buildPhases = (
+				CAFF00000000000000000007 /* Sources */,
+				CAFF0000000000000000002B /* Resources */,
+			);
 			buildRules = ();
 			dependencies = ();
 			name = Caffeinated;
@@ -154,12 +227,12 @@
 		};
 		CAFF0000000000000000000C /* Debug */ = {
 			isa = XCBuildConfiguration;
-			buildSettings = { INFOPLIST_KEY_LSUIElement = YES; };
+			buildSettings = { INFOPLIST_FILE = Caffeinated/Info.plist; };
 			name = Debug;
 		};
 		CAFF0000000000000000000D /* Release */ = {
 			isa = XCBuildConfiguration;
-			buildSettings = { INFOPLIST_KEY_LSUIElement = YES; };
+			buildSettings = { INFOPLIST_FILE = Caffeinated/Info.plist; };
 			name = Release;
 		};
 		CAFF0000000000000000000E /* Debug */ = {

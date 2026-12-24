@@ -5,35 +5,64 @@ struct AwakeSessionView: View {
     @ObservedObject var session: AwakeSession
     @Binding var options: AwakeSessionOptions
     @State private var showsSettings = false
+    @FocusState private var durationIsFocused: Bool
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(spacing: 14) {
+            Text(showsSettings ? "Settings" : "Caffeinated")
+                .font(.pixel(24))
+                .fixedSize()
+
             if showsSettings {
                 settingsPane
             } else {
                 sessionPane
             }
         }
-        .padding()
-        .frame(width: 300, alignment: .leading)
+        .padding(18)
+        .frame(width: 312)
+        .background(Color.champagne)
+        .foregroundStyle(Color.coffee)
+        .tint(Color.peru)
+        .buttonStyle(CoffeeButtonStyle())
+        .toggleStyle(CoffeeToggleStyle())
+        .environment(\.colorScheme, .light)
     }
 
     @ViewBuilder
     private var sessionPane: some View {
-        Text("Caffeinated")
-            .font(.headline)
-        statusView
+        VStack(spacing: 6) {
+            Image(session.isActive ? .fullCup : .emptyCup)
+                .interpolation(.none)
+                .frame(width: 96, height: 96)
+                .accessibilityHidden(true)
+            statusView
+                .font(.pixel(17))
+        }
 
         VStack(alignment: .leading, spacing: 8) {
             Toggle("Limit duration", isOn: $options.limitsDuration)
+                .font(.body.weight(.medium))
 
             if options.limitsDuration {
-                TextField("Minutes", text: $options.durationMinutes)
-                Text("Enter a positive whole number of minutes.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                HStack {
+                    TextField("Minutes", text: $options.durationMinutes, prompt: Text("e.g. 30"))
+                        .textFieldStyle(.plain)
+                        .focused($durationIsFocused)
+                        .padding(6)
+                        .background(Color.champagne)
+                        .border(Color.peru, width: durationIsFocused ? 2 : 1)
+                    Text("minutes")
+                }
+
+                if options.arguments == nil {
+                    Text("Enter a positive whole number of minutes.")
+                        .font(.caption)
+                }
             }
         }
+        .padding(10)
+        .background(Color.raffia)
         .disabled(session.isActive)
 
         let arguments = options.arguments
@@ -47,11 +76,10 @@ struct AwakeSessionView: View {
             Text(session.isActive ? "Stop" : "Caffeinate")
                 .frame(maxWidth: .infinity)
         }
-        .buttonStyle(.borderedProminent)
+        .buttonStyle(CoffeeButtonStyle(primary: true))
         .disabled(session.isActive ? session.status == .stopping : arguments == nil)
 
-        Divider()
-        HStack {
+        HStack(spacing: 12) {
             Button("Settings") { showsSettings = true }
             Spacer()
             Button("Quit") { NSApplication.shared.terminate(nil) }
@@ -60,29 +88,37 @@ struct AwakeSessionView: View {
 
     @ViewBuilder
     private var settingsPane: some View {
-        HStack {
-            Text("Settings")
-                .font(.headline)
-            Spacer()
-            Button("Done") { showsSettings = false }
-        }
-
         Text("Choose at least one option for your next session.")
-            .font(.caption)
-            .foregroundStyle(.secondary)
+            .font(.callout)
+            .multilineTextAlignment(.center)
+            .fixedSize(horizontal: false, vertical: true)
 
-        ForEach(SleepAssertion.allCases, id: \.self) { assertion in
-            Toggle(isOn: selection(for: assertion)) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(assertion.title)
-                    Text(assertion.detail)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
+        VStack(spacing: 16) {
+            ForEach(SleepAssertion.allCases, id: \.self) { assertion in
+                Toggle(isOn: selection(for: assertion)) {
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(assertion.title)
+                            .font(.body.weight(.semibold))
+                        Text(assertion.detail)
+                            .font(.callout)
+                    }
+                    .fixedSize(horizontal: false, vertical: true)
                 }
+                .disabled(options.assertions == [assertion])
             }
-            .disabled(options.assertions == [assertion])
         }
+        .padding(12)
+        .background(Color.raffia)
+
+        Button {
+            showsSettings = false
+        } label: {
+            Text("Done").frame(maxWidth: .infinity)
+        }
+        .buttonStyle(CoffeeButtonStyle(primary: true))
+
+        Text("Coffee Asset Pack by [mimi](https://akiesque.itch.io)")
+            .font(.caption)
     }
 
     @ViewBuilder
@@ -90,15 +126,14 @@ struct AwakeSessionView: View {
         switch session.status {
         case .inactive:
             Text("Inactive")
-                .foregroundStyle(.secondary)
         case .running:
             Text("Running")
         case .stopping:
             Text("Stopping…")
-                .foregroundStyle(.secondary)
         case .failed(let message):
-            Text(message)
-                .foregroundStyle(.red)
+            Label(message, systemImage: "exclamationmark.triangle.fill")
+                .font(.callout.weight(.medium))
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 
