@@ -1,0 +1,21 @@
+LICENSE AGREEMENT
+=================
+
+By downloading or using these assets, you agree to the following terms:
+
+YOU MAY:
+- Use these assets in both non-commercial AND commercial games, software, and media.
+- Modify, resize, recolor, or edit the assets to fit your project.
+
+YOU MAY NOT:
+- Resell, redistribute, sublicense, or share the raw asset files (modified or unmodified) on any platform, store, or repository.
+- Use these assets to train generative AI/machine learning models or mint them as NFTs.
+
+CREDIT:
+- Credit is not required, but it is appreciated! 
+  If you'd like to give credit, you can use:
+  "Coffee Asset Pack by mimi (https://akiesque.itch.io)"
+
+=================
+
+Thank you for supporting indie creators!
