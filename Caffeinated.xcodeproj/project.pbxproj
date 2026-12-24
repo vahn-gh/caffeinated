@@ -8,6 +8,22 @@
 			isa = PBXBuildFile;
 			fileRef = CAFF00000000000000000002 /* CaffeinatedApp.swift */;
 		};
+		CAFF00000000000000000011 /* AwakeSession.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = CAFF00000000000000000014 /* AwakeSession.swift */;
+		};
+		CAFF00000000000000000012 /* AwakeSessionOptions.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = CAFF00000000000000000015 /* AwakeSessionOptions.swift */;
+		};
+		CAFF00000000000000000013 /* AwakeSessionView.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = CAFF00000000000000000016 /* AwakeSessionView.swift */;
+		};
+		CAFF00000000000000000017 /* AwakeSessionOptionsTests.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = CAFF00000000000000000018 /* AwakeSessionOptionsTests.swift */;
+		};
 		CAFF00000000000000000002 /* CaffeinatedApp.swift */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
@@ -20,10 +36,41 @@
 			path = Caffeinated.app;
 			sourceTree = BUILT_PRODUCTS_DIR;
 		};
+		CAFF00000000000000000014 /* AwakeSession.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = AwakeSession.swift;
+			sourceTree = "<group>";
+		};
+		CAFF00000000000000000015 /* AwakeSessionOptions.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = AwakeSessionOptions.swift;
+			sourceTree = "<group>";
+		};
+		CAFF00000000000000000016 /* AwakeSessionView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = AwakeSessionView.swift;
+			sourceTree = "<group>";
+		};
+		CAFF00000000000000000018 /* AwakeSessionOptionsTests.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = AwakeSessionOptionsTests.swift;
+			sourceTree = "<group>";
+		};
+		CAFF00000000000000000019 /* CaffeinatedTests.xctest */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			path = CaffeinatedTests.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
 		CAFF00000000000000000004 = {
 			isa = PBXGroup;
 			children = (
 				CAFF00000000000000000005 /* Caffeinated */,
+				CAFF0000000000000000001A /* CaffeinatedTests */,
 				CAFF00000000000000000010 /* Caffeinated.xcconfig */,
 				CAFF00000000000000000006 /* Products */,
 			);
@@ -31,20 +78,33 @@
 		};
 		CAFF00000000000000000005 /* Caffeinated */ = {
 			isa = PBXGroup;
-			children = (CAFF00000000000000000002 /* CaffeinatedApp.swift */);
+			children = (
+				CAFF00000000000000000014 /* AwakeSession.swift */,
+				CAFF00000000000000000015 /* AwakeSessionOptions.swift */,
+				CAFF00000000000000000016 /* AwakeSessionView.swift */,
+				CAFF00000000000000000002 /* CaffeinatedApp.swift */,
+			);
 			path = Caffeinated;
 			sourceTree = "<group>";
 		};
 		CAFF00000000000000000006 /* Products */ = {
 			isa = PBXGroup;
-			children = (CAFF00000000000000000003 /* Caffeinated.app */);
+			children = (
+				CAFF00000000000000000003 /* Caffeinated.app */,
+				CAFF00000000000000000019 /* CaffeinatedTests.xctest */,
+			);
 			name = Products;
 			sourceTree = "<group>";
 		};
 		CAFF00000000000000000007 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
-			files = (CAFF00000000000000000001 /* CaffeinatedApp.swift in Sources */);
+			files = (
+				CAFF00000000000000000001 /* CaffeinatedApp.swift in Sources */,
+				CAFF00000000000000000011 /* AwakeSession.swift in Sources */,
+				CAFF00000000000000000012 /* AwakeSessionOptions.swift in Sources */,
+				CAFF00000000000000000013 /* AwakeSessionView.swift in Sources */,
+			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		CAFF00000000000000000008 /* Caffeinated */ = {
@@ -69,7 +129,10 @@
 			productRefGroup = CAFF00000000000000000006 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
-			targets = (CAFF00000000000000000008 /* Caffeinated */);
+			targets = (
+				CAFF00000000000000000008 /* Caffeinated */,
+				CAFF0000000000000000001C /* CaffeinatedTests */,
+			);
 		};
 		CAFF0000000000000000000A /* Target configurations */ = {
 			isa = XCConfigurationList;
@@ -91,12 +154,12 @@
 		};
 		CAFF0000000000000000000C /* Debug */ = {
 			isa = XCBuildConfiguration;
-			buildSettings = {};
+			buildSettings = { INFOPLIST_KEY_LSUIElement = YES; };
 			name = Debug;
 		};
 		CAFF0000000000000000000D /* Release */ = {
 			isa = XCBuildConfiguration;
-			buildSettings = {};
+			buildSettings = { INFOPLIST_KEY_LSUIElement = YES; };
 			name = Release;
 		};
 		CAFF0000000000000000000E /* Debug */ = {
@@ -104,6 +167,7 @@
 			baseConfigurationReference = CAFF00000000000000000010 /* Caffeinated.xcconfig */;
 			buildSettings = {
 				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
 			name = Debug;
@@ -122,6 +186,70 @@
 			lastKnownFileType = text.xcconfig;
 			path = Caffeinated.xcconfig;
 			sourceTree = "<group>";
+		};
+		CAFF0000000000000000001A /* CaffeinatedTests */ = {
+			isa = PBXGroup;
+			children = (CAFF00000000000000000018 /* AwakeSessionOptionsTests.swift */);
+			path = CaffeinatedTests;
+			sourceTree = "<group>";
+		};
+		CAFF0000000000000000001B /* Test Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (CAFF00000000000000000017 /* AwakeSessionOptionsTests.swift in Sources */);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CAFF0000000000000000001C /* CaffeinatedTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CAFF0000000000000000001D /* Test configurations */;
+			buildPhases = (CAFF0000000000000000001B /* Test Sources */);
+			buildRules = ();
+			dependencies = (CAFF00000000000000000021 /* App dependency */);
+			name = CaffeinatedTests;
+			productName = CaffeinatedTests;
+			productReference = CAFF00000000000000000019 /* CaffeinatedTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		CAFF0000000000000000001D /* Test configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CAFF0000000000000000001E /* Debug */,
+				CAFF0000000000000000001F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CAFF0000000000000000001E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = local.caffeinated.tests;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Caffeinated.app/Contents/MacOS/Caffeinated";
+			};
+			name = Debug;
+		};
+		CAFF0000000000000000001F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = local.caffeinated.tests;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Caffeinated.app/Contents/MacOS/Caffeinated";
+			};
+			name = Release;
+		};
+		CAFF00000000000000000020 /* App target proxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = CAFF00000000000000000009 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CAFF00000000000000000008;
+			remoteInfo = Caffeinated;
+		};
+		CAFF00000000000000000021 /* App dependency */ = {
+			isa = PBXTargetDependency;
+			target = CAFF00000000000000000008 /* Caffeinated */;
+			targetProxy = CAFF00000000000000000020 /* App target proxy */;
 		};
 	};
 	rootObject = CAFF00000000000000000009 /* Project object */;

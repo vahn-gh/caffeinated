@@ -1,7 +1,7 @@
 ---
 slice: 01
 title: Menu bar scaffold
-status: in-review
+status: implemented
 spec: ../spec.md
 ---
 
@@ -17,9 +17,9 @@ Create a runnable macOS app that lives in the menu bar, with a popover showing a
 - [x] Add a `MenuBarExtra` with a placeholder coffee icon, an inactive status, and a Quit button.
 - [x] Configure a Swift linter and document how to run it in the README.
 - [x] Build the app with Xcode, run the linter, and set `status: in-review`.
-- [ ] Complete code review.
-- [ ] Verify menu bar launch, popover interaction, and Quit.
-- [ ] Set `status: implemented`.
+- [x] Complete code review.
+- [x] Verify menu bar launch, popover interaction, and Quit (confirmed manually by the developer).
+- [x] Set `status: implemented`.
 
 ## Decisions
 
