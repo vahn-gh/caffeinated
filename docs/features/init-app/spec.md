@@ -15,8 +15,8 @@ Build the [README’s macOS menu bar app](../../../README.md) so users can keep 
 
 ## Design
 
-- Proposed stack: a native SwiftUI menu bar app in an Xcode project. The repository currently has no app code or build tooling.
-- Run macOS’s `/usr/bin/caffeinate` directly, without a shell, passing the selected flags from `-dims` and `-t` with a timeout in seconds when set. Confirm the minimum macOS version before scaffolding.
+- Use a native SwiftUI menu bar app in an Xcode project, targeting macOS 13 or later.
+- Run macOS’s `/usr/bin/caffeinate` directly, without a shell, passing the selected flags from `-dims` and `-t` with a timeout in seconds when set.
 
 ## New dependencies
 
@@ -26,7 +26,7 @@ None beyond macOS and its bundled `caffeinate`. The pixel font must be redistrib
 
 ### Dev dependencies
 
-Xcode and the macOS SDK.
+Xcode 16 or later, including the macOS SDK and `swift-format` for linting.
 
 ## Slices
 

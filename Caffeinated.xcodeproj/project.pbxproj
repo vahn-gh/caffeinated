@@ -1,0 +1,128 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+		CAFF00000000000000000001 /* CaffeinatedApp.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = CAFF00000000000000000002 /* CaffeinatedApp.swift */;
+		};
+		CAFF00000000000000000002 /* CaffeinatedApp.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = CaffeinatedApp.swift;
+			sourceTree = "<group>";
+		};
+		CAFF00000000000000000003 /* Caffeinated.app */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			path = Caffeinated.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		CAFF00000000000000000004 = {
+			isa = PBXGroup;
+			children = (
+				CAFF00000000000000000005 /* Caffeinated */,
+				CAFF00000000000000000010 /* Caffeinated.xcconfig */,
+				CAFF00000000000000000006 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		CAFF00000000000000000005 /* Caffeinated */ = {
+			isa = PBXGroup;
+			children = (CAFF00000000000000000002 /* CaffeinatedApp.swift */);
+			path = Caffeinated;
+			sourceTree = "<group>";
+		};
+		CAFF00000000000000000006 /* Products */ = {
+			isa = PBXGroup;
+			children = (CAFF00000000000000000003 /* Caffeinated.app */);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		CAFF00000000000000000007 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (CAFF00000000000000000001 /* CaffeinatedApp.swift in Sources */);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CAFF00000000000000000008 /* Caffeinated */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CAFF0000000000000000000A /* Target configurations */;
+			buildPhases = (CAFF00000000000000000007 /* Sources */);
+			buildRules = ();
+			dependencies = ();
+			name = Caffeinated;
+			productName = Caffeinated;
+			productReference = CAFF00000000000000000003 /* Caffeinated.app */;
+			productType = "com.apple.product-type.application";
+		};
+		CAFF00000000000000000009 /* Project object */ = {
+			isa = PBXProject;
+			attributes = { LastUpgradeCheck = 2650; };
+			buildConfigurationList = CAFF0000000000000000000B /* Project configurations */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			knownRegions = (en, Base);
+			mainGroup = CAFF00000000000000000004;
+			productRefGroup = CAFF00000000000000000006 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (CAFF00000000000000000008 /* Caffeinated */);
+		};
+		CAFF0000000000000000000A /* Target configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CAFF0000000000000000000C /* Debug */,
+				CAFF0000000000000000000D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CAFF0000000000000000000B /* Project configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CAFF0000000000000000000E /* Debug */,
+				CAFF0000000000000000000F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CAFF0000000000000000000C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {};
+			name = Debug;
+		};
+		CAFF0000000000000000000D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {};
+			name = Release;
+		};
+		CAFF0000000000000000000E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = CAFF00000000000000000010 /* Caffeinated.xcconfig */;
+			buildSettings = {
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		CAFF0000000000000000000F /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = CAFF00000000000000000010 /* Caffeinated.xcconfig */;
+			buildSettings = {
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		CAFF00000000000000000010 /* Caffeinated.xcconfig */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.xcconfig;
+			path = Caffeinated.xcconfig;
+			sourceTree = "<group>";
+		};
+	};
+	rootObject = CAFF00000000000000000009 /* Project object */;
+}
