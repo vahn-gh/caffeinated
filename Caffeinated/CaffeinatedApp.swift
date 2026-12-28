@@ -8,9 +8,25 @@ struct CaffeinatedApp: App {
 
     var body: some Scene {
         MenuBarExtra("Caffeinated", systemImage: "cup.and.saucer") {
-            AwakeSessionView(session: appDelegate.session, options: $options)
+            LiveCaffeinatedPopover(session: appDelegate.session, options: $options)
         }
         .menuBarExtraStyle(.window)
+    }
+}
+
+private struct LiveCaffeinatedPopover: View {
+    @ObservedObject var session: AwakeSession
+    @Binding var options: AwakeSessionOptions
+    @AppStorage("selectedDrink") private var selectedDrink: Drink = .cappuccino
+
+    var body: some View {
+        CaffeinatedPopoverView(
+            status: session.status,
+            options: $options,
+            selectedDrink: $selectedDrink,
+            startSession: session.start,
+            stopSession: session.stop
+        )
     }
 }
 

@@ -1,7 +1,7 @@
 ---
 slice: 05
 title: GitHub release
-status: draft
+status: in-review
 spec: ../spec.md
 ---
 
@@ -9,18 +9,23 @@ spec: ../spec.md
 
 ## Goal
 
-Let users preview Caffeinated in the [README](../../../../README.md) and install it from GitHub Releases without Xcode or a local copy of the artwork.
+Let users preview Caffeinated in the [README](../../../../README.md) and install it from GitHub Releases without Xcode or local artwork.
 
 ## Steps
 
-- [ ] Confirm the release bundle ID, development team, and version. Add the app icon and configure Developer ID signing and the hardened runtime for release builds.
-- [ ] Capture the running popover with elapsed time and Settings with the drink picker. Save cropped screenshots in `docs/screenshots/` and embed both in the README with descriptive alt text.
-- [ ] Package the signed app in a versioned `.dmg`. Document installation and the release process. Build, lint, and set `status: in-review`.
+- [x] Configure automatic signing, Hardened Runtime, and the macOS app icon for version 0.1.0 (build 1).
+- [x] Add installation instructions and [offscreen screenshots](../../../development.md#regenerate-readme-screenshots) of the running timer and Settings drink picker to the README.
+- [x] [Build and lint](../../../development.md), then set `status: in-review`.
 - [ ] Complete code review.
-- [ ] Run unit tests, check README rendering, sign and notarize the disk image, and staple the ticket. Verify Gatekeeper, installation, and sessions on another Mac.
-- [ ] With developer approval, publish the verified disk image on GitHub Releases, link it from the README, and set `status: implemented`.
+- [ ] Run unit tests.
+- [ ] Choose **Product → Archive** in Xcode. Use the new archive because the trial build lacked the Mac icon.
+- [ ] In Organizer, select **Distribute App → Direct Distribution**. Once Apple accepts the submission, export the notarized `Caffeinated.app`.
+- [ ] In Finder, compress the exported app as `Caffeinated-0.1.0.zip`. Attach it to a draft GitHub release for `v0.1.0` at the reviewed commit.
+- [ ] On another Mac, download and unzip it, move the app to Applications, and open it without bypassing Gatekeeper. Check the icon, artwork, settings, timed and manual sessions, and quit behavior.
+- [ ] Publish the verified release, link the ZIP from the README, and check the download link.
+- [ ] Set `status: implemented`.
 
 ## Decisions
 
-- **Screenshots:** Show only the app UI. Keep raw artwork out of Git.
-- **Signing:** Preserve [local development signing](../../../../Caffeinated.xcconfig) and keep credentials outside the repository. Defer App Sandbox and App Store submission to Slice 06.
+- **ZIP:** Xcode signs and notarizes the app, so there’s no separate disk image to sign or notarize.
+- **Manual release:** The developer handles signing, uploads, and publication. Agents must not access accounts or Keychain, change signing settings, or run release commands.

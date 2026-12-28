@@ -1,12 +1,23 @@
 import AppKit
 import SwiftUI
 
-struct AwakeSessionView: View {
-    @ObservedObject var session: AwakeSession
+struct CaffeinatedPopoverView: View {
+    let status: AwakeSession.Status
     @Binding var options: AwakeSessionOptions
-    @AppStorage("selectedDrink") private var selectedDrink: Drink = .cappuccino
-    @State private var showsSettings = false
+    @Binding var selectedDrink: Drink
+    let startSession: ([String]) -> Void
+    let stopSession: () -> Void
+    var now: () -> ContinuousClock.Instant = { .now }
+    @State var showsSettings = false
     @FocusState private var durationIsFocused: Bool
+    @Environment(\.locale) private var locale
+
+    private var isActive: Bool {
+        switch status {
+        case .running, .stopping: true
+        case .inactive, .failed: false
+        }
+    }
 
     var body: some View {
         VStack(spacing: 14) {
@@ -33,7 +44,7 @@ struct AwakeSessionView: View {
     @ViewBuilder
     private var sessionPane: some View {
         VStack(spacing: 6) {
-            Image(session.isActive ? selectedDrink.image : .emptyCup)
+            Image(isActive ? selectedDrink.image : .emptyCup)
                 .interpolation(.none)
                 .frame(width: 96, height: 96)
                 .accessibilityHidden(true)
@@ -64,21 +75,21 @@ struct AwakeSessionView: View {
         }
         .padding(10)
         .background(Color.raffia)
-        .disabled(session.isActive)
+        .disabled(isActive)
 
         let arguments = options.arguments
         Button {
-            if session.isActive {
-                session.stop()
+            if isActive {
+                stopSession()
             } else if let arguments {
-                session.start(arguments: arguments)
+                startSession(arguments)
             }
         } label: {
-            Text(session.isActive ? "Stop" : "Caffeinate")
+            Text(isActive ? "Stop" : "Caffeinate")
                 .frame(maxWidth: .infinity)
         }
         .buttonStyle(CoffeeButtonStyle(primary: true))
-        .disabled(session.isActive ? session.status == .stopping : arguments == nil)
+        .disabled(isActive ? status == .stopping : arguments == nil)
 
         HStack(spacing: 12) {
             Button("Settings") { showsSettings = true }
@@ -159,18 +170,18 @@ struct AwakeSessionView: View {
 
     @ViewBuilder
     private var statusView: some View {
-        switch session.status {
+        switch status {
         case .inactive:
             Text("Inactive")
         case .running(let start):
             TimelineView(.periodic(from: .now, by: 1)) { _ in
-                let elapsed = start.duration(to: .now)
+                let elapsed = start.duration(to: now())
                 let time = elapsed.formatted(
                     .time(
                         pattern: .hourMinuteSecond(
                             padHourToLength: 2, roundFractionalSeconds: .down
                         )
-                    )
+                    ).locale(locale)
                 )
                 Text("Running · \(time)")
                     .monospacedDigit()
@@ -200,7 +211,7 @@ struct AwakeSessionView: View {
     }
 }
 
-private enum Drink: String, CaseIterable {
+enum Drink: String, CaseIterable {
     case americano = "Americano"
     case cappuccino = "Cappuccino"
     case espresso = "Espresso"

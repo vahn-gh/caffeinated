@@ -31,4 +31,17 @@ Run the unit tests on macOS 14 or later:
 xcodebuild -project Caffeinated.xcodeproj -scheme Caffeinated -destination 'platform=macOS' -derivedDataPath .tmp/DerivedData test
 ```
 
+## Regenerate README screenshots
+
+From the repository root, opt in to the Swift Testing screenshot export:
+
+```sh
+TEST_RUNNER_CAFFEINATED_SCREENSHOT_DIR="$PWD/assets/screenshots" \
+  xcodebuild -project Caffeinated.xcodeproj -scheme Caffeinated \
+  -destination 'platform=macOS' -derivedDataPath .tmp/DerivedData \
+  -only-testing:CaffeinatedTests/PopoverScreenshotTests test
+```
+
+This overwrites `running.png` and `settings.png` with 2× renders of the popover content. It does not open the popover, start a keep-awake session, or change preferences. Normal test runs skip the export.
+
 See the [app spec](features/init-app/spec.md) for the development plan.

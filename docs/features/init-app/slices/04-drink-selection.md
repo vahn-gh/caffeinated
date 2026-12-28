@@ -9,7 +9,7 @@ spec: ../spec.md
 
 ## Goal
 
-Let users choose the drink shown in the [popover](../../../../Caffeinated/AwakeSessionView.swift) during an active session.
+Let users choose the drink shown in the [popover](../../../../Caffeinated/CaffeinatedPopoverView.swift) during an active session.
 
 ## Steps
 

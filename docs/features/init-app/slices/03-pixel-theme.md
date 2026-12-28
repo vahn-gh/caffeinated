@@ -16,7 +16,7 @@ Give the session popover and Settings a consistent pixel-art look. Show whether 
 - [x] Bundle a redistributable pixel font with its license. Document local artwork setup and credit mimi in the [README](../../../../README.md).
 - [x] Credit the original artist in the Settings footer with “Coffee Asset Pack by [mimi](https://akiesque.itch.io)”.
 - [x] Keep the original `cup.and.saucer` SF Symbol in the [menu bar](../../../../Caffeinated/CaffeinatedApp.swift).
-- [x] Style both [popover panes](../../../../Caffeinated/AwakeSessionView.swift) with the [spec’s coffee palette](../spec.md#coffee-palette). Use Coffee text on Champagne or Raffia, and Champagne text on Peru controls. Keep disabled controls, focus, and errors distinguishable.
+- [x] Style both [popover panes](../../../../Caffeinated/CaffeinatedPopoverView.swift) with the [spec’s coffee palette](../spec.md#coffee-palette). Use Coffee text on Champagne or Raffia, and Champagne text on Peru controls. Keep disabled controls, focus, and errors distinguishable.
 - [x] Pair the session status with a crisp, full-color cup. Keep text labels for inactive, running, stopping, and error states.
 - [x] Show elapsed time beside Running (e.g. `Running · 00:12:34`) for both timed and unlimited sessions. Count from successful launch, hide the timer when the session ends, and reset it for each new session.
 - [x] Build, lint, and set `status: in-review`.

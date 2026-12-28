@@ -9,7 +9,7 @@ spec: ../spec.md
 
 ## Goal
 
-Start a session with one **Caffeinate** button in the [popover](../../../../Caffeinated/AwakeSessionView.swift). Enable display and system sleep prevention by default, with disk sleep prevention available in Settings.
+Start a session with one **Caffeinate** button in the [popover](../../../../Caffeinated/CaffeinatedPopoverView.swift). Enable display and system sleep prevention by default, with disk sleep prevention available in Settings.
 
 ## Steps
 
